@@ -1,0 +1,5 @@
+{
+  "name": "SR STORAGE",
+  "description": "A simple file storage application to manage, categorize, and download your files.",
+  "requestFramePermissions": []
+}
