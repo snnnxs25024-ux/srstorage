@@ -75,7 +75,7 @@ export default function App() {
   };
 
   const toggleSelectAll = () => {
-    setSelectedIds(prev => prev.length === filteredItems.length ? [] : filteredItems.map(i => i.id));
+    setSelectedIds(prev => prev.length === items.length ? [] : items.map(i => i.id));
   };
 
   const deleteSelected = () => {
@@ -114,49 +114,51 @@ export default function App() {
   }).slice(0, 5);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
-      <aside className={`${isSidebarOpen ? 'w-64' : 'w-20'} bg-white border-r p-4 transition-all duration-300 flex flex-col`}>
-        <div className="flex items-center justify-between mb-8 px-2">
+    <div className="min-h-screen bg-slate-50 flex font-sans text-slate-900">
+      <aside className={`${isSidebarOpen ? 'w-64' : 'w-20'} bg-white border-r border-slate-200 transition-all duration-300 flex flex-col`}>
+        <div className="flex items-center justify-between mb-10 px-4 pt-6">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
-            <FolderIcon className="w-8 h-8 text-blue-600" />
-            {isSidebarOpen && <h1 className="text-xl font-bold text-slate-800">SR STORAGE</h1>}
+            <div className="p-2 bg-blue-600 rounded-lg">
+              <FolderIcon className="w-6 h-6 text-white" />
+            </div>
+            {isSidebarOpen && <h1 className="text-lg font-bold text-slate-900 tracking-tight">SR STORAGE</h1>}
           </div>
-          <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="p-1 rounded-md hover:bg-slate-100">
-            <ChevronLeft className={`w-5 h-5 text-slate-500 transition-transform ${isSidebarOpen ? '' : 'rotate-180'}`} />
+          <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500">
+            <ChevronLeft className={`w-5 h-5 transition-transform ${isSidebarOpen ? '' : 'rotate-180'}`} />
           </button>
         </div>
-        <nav className="space-y-2">
-          <button onClick={() => setActiveMenu('file')} className={`flex items-center gap-3 w-full p-3 rounded-lg transition-colors ${activeMenu === 'file' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'}`}>
+        <nav className="space-y-1 px-2">
+          <button onClick={() => setActiveMenu('file')} className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all ${activeMenu === 'file' ? 'bg-blue-50 text-blue-700 font-medium' : 'text-slate-600 hover:bg-slate-100'}`}>
             <FileIcon className="w-5 h-5" />
-            {isSidebarOpen && <span className="font-medium">FILE</span>}
+            {isSidebarOpen && <span>Files</span>}
           </button>
-          <button onClick={() => setActiveMenu('other')} className={`flex items-center gap-3 w-full p-3 rounded-lg transition-colors ${activeMenu === 'other' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'}`}>
+          <button onClick={() => setActiveMenu('other')} className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all ${activeMenu === 'other' ? 'bg-blue-50 text-blue-700 font-medium' : 'text-slate-600 hover:bg-slate-100'}`}>
             <FolderIcon className="w-5 h-5" />
-            {isSidebarOpen && <span className="font-medium">OTHER</span>}
+            {isSidebarOpen && <span>Other</span>}
           </button>
         </nav>
       </aside>
-      <main className="flex-1 p-8">
-        <div className="max-w-4xl mx-auto">
+      <main className="flex-1 p-6 md:p-10 overflow-y-auto">
+        <div className="max-w-6xl mx-auto">
           {activeMenu === 'file' ? (
             <div>
               <header className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-3">
-                  {currentFolderId && <button onClick={() => setCurrentFolderId(folders.find(f => f.id === currentFolderId)?.parentId || null)}><ChevronLeft /></button>}
-                  <h1 className="text-3xl font-bold text-slate-800">FILE {currentFolderId ? `/ ${folderName}` : ''}</h1>
+                  {currentFolderId && <button onClick={() => setCurrentFolderId(folders.find(f => f.id === currentFolderId)?.parentId || null)} className="p-2 hover:bg-slate-200 rounded-full"><ChevronLeft /></button>}
+                  <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Files {currentFolderId ? `/ ${folderName}` : ''}</h1>
                 </div>
                 <div className="flex gap-2">
                   <div className="relative">
-                    <Search className="absolute left-2 top-2.5 w-4 h-4 text-slate-400" />
-                    <input type="text" placeholder="Search..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="pl-8 p-2 border rounded-md" />
+                    <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+                    <input type="text" placeholder="Search..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
                   </div>
-                  <select onChange={e => setSortBy(e.target.value as 'name' | 'date')} className="p-2 border rounded-md">
-                    <option value="name">Sort by Name</option>
-                    <option value="date">Sort by Date</option>
+                  <select onChange={e => setSortBy(e.target.value as 'name' | 'date')} className="px-3 py-2 border border-slate-200 rounded-lg text-slate-700 focus:outline-none">
+                    <option value="name">Name</option>
+                    <option value="date">Date</option>
                   </select>
-                  <button onClick={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')} className="p-2 border rounded-md">View</button>
-                  <button onClick={() => setIsNewFolderModalOpen(true)} className="bg-blue-600 text-white px-4 py-2 rounded-md">New Folder</button>
-                  {selectedIds.length > 0 && <button onClick={deleteSelected} className="bg-red-600 text-white px-4 py-2 rounded-md">Delete Selected</button>}
+                  <button onClick={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')} className="px-4 py-2 border border-slate-200 rounded-lg hover:bg-slate-100 text-slate-700">View</button>
+                  <button onClick={() => setIsNewFolderModalOpen(true)} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium shadow-sm">New Folder</button>
+                  {selectedIds.length > 0 && <button onClick={deleteSelected} className="bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg font-medium">Delete</button>}
                 </div>
               </header>
               <FileUploader onUpload={handleUpload} />
@@ -179,35 +181,35 @@ export default function App() {
             <div>
               <header className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-3">
-                  {currentFolderId && <button onClick={() => setCurrentFolderId(folders.find(f => f.id === currentFolderId)?.parentId || null)}><ChevronLeft /></button>}
-                  <h1 className="text-3xl font-bold text-slate-800">OTHER {currentFolderId ? `/ ${folderName}` : ''}</h1>
+                  {currentFolderId && <button onClick={() => setCurrentFolderId(folders.find(f => f.id === currentFolderId)?.parentId || null)} className="p-2 hover:bg-slate-200 rounded-full"><ChevronLeft /></button>}
+                  <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Other {currentFolderId ? `/ ${folderName}` : ''}</h1>
                 </div>
                 <div className="flex gap-2">
                   <div className="relative">
-                    <Search className="absolute left-2 top-2.5 w-4 h-4 text-slate-400" />
-                    <input type="text" placeholder="Search..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="pl-8 p-2 border rounded-md" />
+                    <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+                    <input type="text" placeholder="Search..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
                   </div>
-                  <select onChange={e => setSortBy(e.target.value as 'name' | 'date')} className="p-2 border rounded-md">
-                    <option value="name">Sort by Name</option>
-                    <option value="date">Sort by Date</option>
+                  <select onChange={e => setSortBy(e.target.value as 'name' | 'date')} className="px-3 py-2 border border-slate-200 rounded-lg text-slate-700 focus:outline-none">
+                    <option value="name">Name</option>
+                    <option value="date">Date</option>
                   </select>
-                  <button onClick={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')} className="p-2 border rounded-md">View</button>
-                  <button onClick={() => setIsNewFolderModalOpen(true)} className="bg-blue-600 text-white px-4 py-2 rounded-md">New Folder</button>
-                  {selectedIds.length > 0 && <button onClick={deleteSelected} className="bg-red-600 text-white px-4 py-2 rounded-md">Delete Selected</button>}
+                  <button onClick={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')} className="px-4 py-2 border border-slate-200 rounded-lg hover:bg-slate-100 text-slate-700">View</button>
+                  <button onClick={() => setIsNewFolderModalOpen(true)} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium shadow-sm">New Folder</button>
+                  {selectedIds.length > 0 && <button onClick={deleteSelected} className="bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg font-medium">Delete</button>}
                 </div>
               </header>
-              <div className="flex gap-4 mb-4">
+              <div className="flex gap-2 mb-6">
                 {availableCategories.map(cat => (
                   <button 
                     key={cat} 
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-full capitalize ${selectedCategory === cat ? 'bg-blue-600 text-white' : 'bg-white border text-slate-600'}`}
+                    className={`px-4 py-1.5 rounded-full text-sm font-medium capitalize transition-all ${selectedCategory === cat ? 'bg-blue-600 text-white shadow-md' : 'bg-white border border-slate-200 text-slate-600 hover:border-blue-300'}`}
                   >
                     {cat}
                   </button>
                 ))}
               </div>
-              <h2 className="text-2xl font-bold mb-6">Recent Files</h2>
+              <h2 className="text-lg font-bold mb-4 text-slate-800">Recent Files</h2>
               <FileList 
                 files={filteredOther} 
                 selectedIds={[]}
